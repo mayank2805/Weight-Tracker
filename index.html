@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Weight</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8c92e">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="Weight">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15130f);--ink:light-dark(#1a1712,#f6f1e6);--soft:light-dark(#625c50,#b9b1a1);--line:light-dark(#dcd6ca,#3a352b);--field:light-dark(#f8c92e,#54400a);--accent:light-dark(#8a5a00,#f8c92e)}
+body[data-loc=bangalore]{--field:light-dark(#f5a9c4,#5c2039);--accent:light-dark(#a81f58,#f5a9c4)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding-bottom:env(safe-area-inset-bottom);background:var(--bg);color:var(--ink);font:500 16px/1.5 system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.band{padding:24px max(5vw,16px)}.in{max-width:760px;margin:auto}
+h1{font-size:22px;line-height:1.1;margin:0 0 16px}h2{font-size:24px;line-height:1.15;margin:0 0 6px}p{margin:0}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:12px;background:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.soft{color:var(--soft);font-size:15px}[hidden]{display:none!important}
+.top{background:var(--field);padding-top:calc(24px + env(safe-area-inset-top))}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:color-mix(in srgb,var(--ink) 13%,transparent)}
+.tabs button{font-weight:600}.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.dial{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;gap:8px;margin:20px 0 4px}
+.dial button{height:56px;border-radius:50%;border:2px solid var(--ink);font-size:28px;line-height:1}
+.dial label{display:flex;align-items:baseline;justify-content:center;gap:6px;font-size:22px}
+#kg{width:4.2ch;font-size:clamp(56px,17vw,88px);font-weight:700;line-height:1;text-align:right;border:0;border-bottom:3px solid var(--ink);background:none;padding:0;border-radius:0}
+#kg::placeholder{color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+#day{min-height:52px;width:100%;padding:0 12px;border:2px solid var(--ink);border-radius:12px;background:none;-webkit-appearance:none;appearance:none}
+.solid{min-height:52px;padding:0 18px;background:var(--ink);color:var(--bg);font-weight:600}.solid:disabled{opacity:.55}
+.line{min-height:52px;padding:0 18px;border:2px solid var(--ink);font-weight:600}
+#msg{min-height:24px;margin-top:10px}#cancel{text-decoration:underline;padding:0}
+#install{display:flex;align-items:center;gap:12px;justify-content:space-between;background:var(--ink);color:var(--bg);padding-block:12px}
+#install button{border:2px solid var(--bg);padding:0 14px;font-weight:600;flex:none}
+.now{font-size:clamp(52px,14vw,76px);font-weight:700;line-height:1}.now small{font-size:22px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px;padding-top:18px;border-top:2px solid var(--ink)}
+.cmp b{display:block;font-size:clamp(26px,7.5vw,38px);line-height:1.15;font-weight:700;color:var(--accent)}
+#ch{display:block;width:100%;height:230px;margin-top:10px}#ch text{fill:var(--soft);font-size:13px}
+#rows{list-style:none;margin:8px 0 0;padding:0}#rows li{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:4px 0}
+#rows b{font-size:19px;margin-right:6px}#rows button,.foot button{padding:0 10px;font-size:15px;color:var(--accent);font-weight:600}
+.foot{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 12px -10px}details{border-top:1px solid var(--line)}summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600}
+details>div,details>p{padding-bottom:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#paste{display:block;width:100%;min-height:120px;margin-top:12px;padding:12px;border:2px solid var(--ink);border-radius:12px;background:none;font-family:ui-monospace,monospace}
+#found{margin-top:14px}.check{display:flex;gap:10px;align-items:center;min-height:44px}.check input{width:22px;height:22px;flex:none}
+#undo{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));margin:0 16px;display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 16px;border-radius:14px;background:var(--ink);color:var(--bg)}#undo button{padding:0 14px;font-weight:700}
+</style></head><body data-loc="mumbai">
+<main><section class="band top"><div class="in">
+<h1>Morning weight</h1>
+<div class="tabs" role="group" aria-label="Which scale"><button id="t-mumbai" aria-pressed="true">Mumbai</button><button id="t-bangalore" aria-pressed="false">Bangalore</button></div>
+<form id="f" novalidate>
+<div class="dial"><button type="button" id="less" aria-label="0.1 kg less">−</button><label><input id="kg" inputmode="decimal" autocomplete="off" placeholder="00.0" maxlength="6" aria-label="Weight in kilograms">kg</label><button type="button" id="more" aria-label="0.1 kg more">+</button></div>
+<div class="go"><input type="date" id="day" aria-label="Date of reading"><button id="save" class="solid">Save</button></div>
+</form>
+<p id="msg" role="status"></p><button id="cancel" hidden>Cancel edit</button>
+</div></section>
+<section class="band" id="install" hidden><p>Add this to your home screen first, then save or import readings in the installed app.</p><button id="installB" hidden>Install</button></section>
+<section class="band"><div class="in">
+<h2 id="avgT">Current average</h2>
+<div class="now"><span id="now">–</span> <small>kg</small></div>
+<p class="soft" id="nowN"></p>
+<div class="cmp"><div><span id="prevT">Vs last week</span><b id="prev">–</b><p class="soft" id="prevN"></p></div><div><span>Vs starting point</span><b id="start">–</b><p class="soft" id="startN"></p></div></div>
+</div></section>
+<section class="band" id="trend" hidden><div class="in">
+<h2 id="chT">Trend</h2><p class="soft">Dots are single readings. The line is the 3-reading average.</p>
+<svg id="ch" role="img" aria-label="Weight trend for this scale"></svg>
+</div></section>
+<section class="band"><div class="in">
+<h2 id="hT">Readings</h2><p class="soft" id="none">Nothing here yet. Your first saved weight starts this list.</p>
+<ul id="rows"></ul>
+<div class="foot"><button id="all" hidden>Show all</button></div>
+<details id="bk"><summary>Back up</summary><div>
+<p class="soft">Your readings are only on this phone. Keep a copy in Drive, Files or email. The file covers both homes.</p>
+<p id="bkN" style="margin-top:8px"></p>
+<div class="row"><button class="solid" id="share" hidden>Share backup</button><button class="line" id="down">Download</button><button class="line" id="copy">Copy CSV</button></div>
+</div></details>
+<details id="im"><summary>Import or restore</summary><div>
+<p class="soft">Choose a backup file, or paste CSV with the columns date, location, kg. Nothing changes until you confirm.</p>
+<textarea id="paste" aria-label="Paste CSV" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="date,location,kg&#10;2026-12-29,Mumbai,68.5"></textarea>
+<div class="row"><button class="solid" id="check">Check pasted text</button><button class="line" id="pickF">Choose file</button><input type="file" id="file" hidden aria-label="Backup file"></div>
+<div id="found" hidden><p id="foundN" role="status"></p><label class="check" id="diffL" hidden><input type="checkbox" id="diff"><span id="diffT"></span></label><div class="row"><button class="solid" id="doIm">Import</button><button class="line" id="noIm">Cancel</button></div></div>
+</div></details>
+<details><summary>How the averages work</summary><p class="soft">Each home is kept separate, so a difference between the two scales never looks like weight change. The current average uses your latest 3 readings at this home, taken within 4 days of each other. Last week uses the same days one week earlier. If you weren’t at this home then, it uses your previous stay and shows the dates. The starting point is your first 3 readings here.</p></details>
+<p class="soft" id="off" style="margin-top:14px"></p>
+</div></section></main>
+<div id="undo" role="status" hidden><span id="undoN"></span><button id="undoB">Undo</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),N={mumbai:'Mumbai',bangalore:'Bangalore'};
+// Every app on username.github.io shares one storage area, so keys carry this app's name.
+const KEY='weight-tracker:readings',META='weight-tracker:meta';
+const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const today=()=>iso(new Date());
+const dn=s=>Date.UTC(+s.slice(0,4),s.slice(5,7)-1,+s.slice(8,10))/864e5;
+const realDate=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&new Date(dn(s)*864e5).toISOString().slice(0,10)===s;
+const okKg=n=>Number.isFinite(n)&&n>=30&&n<=250;
+const fmt=(s,wd)=>new Date(dn(s)*864e5).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',...(wd?{weekday:'short'}:{}),...(s.slice(0,4)!==today().slice(0,4)?{year:'numeric'}:{})});
+const span=a=>a[0].date===a.at(-1).date?fmt(a[0].date):fmt(a[0].date)+' – '+fmt(a.at(-1).date);
+const mean=a=>a.reduce((s,r)=>s+r.kg,0)/a.length;
+const count=n=>n+(n===1?' reading':' readings');
+const idOf=r=>r.date+'-'+r.loc;
+let loc='mumbai',all=[],edit=null,touched=false,showAll=false,back=null,undoT,pending=null,meta={};
+
+// ---- storage ----
+function load(){
+  const raw=localStorage.getItem(KEY);
+  if(!raw){all=[];return}
+  try{
+    all=JSON.parse(raw).filter(r=>r&&N[r.loc]&&realDate(r.date)&&okKg(r.kg)).map(r=>({id:idOf(r),date:r.date,loc:r.loc,kg:r.kg})).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  }catch{localStorage.setItem(KEY+':damaged',raw);all=[];say('Your saved readings couldn’t be read. Import your latest backup below.')}
+}
+function setMeta(o){Object.assign(meta,o);try{localStorage.setItem(META,JSON.stringify(meta))}catch{}}
+// changes: [{id, rec}] where rec null means delete. Returns the changes that would reverse it.
+function apply(changes){
+  load();
+  const m=new Map(all.map(r=>[r.id,r])),inv=[];
+  for(const c of changes){inv.unshift({id:c.id,rec:m.get(c.id)??null});c.rec?m.set(c.id,{...c.rec,id:c.id}):m.delete(c.id)}
+  localStorage.setItem(KEY,JSON.stringify([...m.values()].map(({date,loc,kg})=>({date,loc,kg}))));
+  load();setMeta({changed:(meta.changed||0)+changes.length});
+  navigator.storage?.persist?.().catch(()=>{});
+  return inv;
+}
+
+// ---- averages. rows: one scale only, oldest first ----
+function win(rows,end){return rows.filter(r=>{const d=dn(r.date);return d<=end&&d>=end-3}).slice(-3)}
+function stats(rows){
+  if(!rows.length)return null;
+  const L=dn(rows.at(-1).date),cur=win(rows,L);
+  let prev=win(rows,L-7),week=true;
+  if(!prev.length){week=false;const b=rows.filter(r=>dn(r.date)<=L-4&&!cur.includes(r));if(b.length)prev=win(rows,dn(b.at(-1).date))}
+  const s=dn(rows[0].date),first=rows.filter(r=>dn(r.date)<=s+3).slice(0,3);
+  return {cur,prev:prev.length?prev:null,week,start:first.some(r=>cur.includes(r))?null:first};
+}
+const here=()=>all.filter(r=>r.loc===loc);
+const delta=(a,b)=>{const d=Math.round((mean(a)-mean(b))*10)/10;return d===0?'No change':(d<0?'−':'+')+Math.abs(d).toFixed(1)+' kg'};
+const val=()=>{const s=$('kg').value.trim().replace(',','.');return /^\d{2,3}(\.\d{1,2})?$/.test(s)&&okKg(+s)?+s:null};
+const say=t=>$('msg').textContent=t;
+
+function button(){
+  const d=$('day').value,hit=here().find(r=>r.date===d);
+  $('save').textContent=edit&&(!hit||hit.id===edit.id)?'Update':hit?'Replace '+hit.kg.toFixed(1):'Save';
+}
+function render(){
+  document.body.dataset.loc=loc;
+  document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.querySelector('.top')).backgroundColor;
+  for(const k in N)$('t-'+k).setAttribute('aria-pressed',k===loc);
+  const rows=here(),s=stats(rows),name=N[loc];
+  $('avgT').textContent=name+' average now';$('chT').textContent=name+' trend';$('hT').textContent=name+' readings';
+  $('now').textContent=s?mean(s.cur).toFixed(1):'–';
+  $('nowN').textContent=s?count(s.cur.length)+', '+span(s.cur)+(s.cur.length<3?'. Steadier once you have 3.':''):'Save a weight to begin.';
+  $('prevT').textContent=s&&s.prev&&!s.week?'Vs previous stay':'Vs last week';
+  $('prev').textContent=s&&s.prev?delta(s.cur,s.prev):'–';
+  $('prevN').textContent=s&&s.prev?mean(s.prev).toFixed(1)+' kg, '+span(s.prev):'Shows after your next week here';
+  $('start').textContent=s&&s.start?delta(s.cur,s.start):'–';
+  $('startN').textContent=s&&s.start?mean(s.start).toFixed(1)+' kg, '+span(s.start):'Shows once you have newer readings';
+  $('none').hidden=rows.length>0;
+  const list=[...rows].reverse();
+  $('rows').replaceChildren(...(showAll?list:list.slice(0,10)).map(r=>{
+    const li=document.createElement('li'),d=document.createElement('span'),b=document.createElement('b');
+    d.textContent=fmt(r.date,true);b.textContent=r.kg.toFixed(1);
+    const mk=(t,fn)=>{const x=document.createElement('button');x.textContent=t;x.setAttribute('aria-label',t+' '+fmt(r.date));x.onclick=fn;return x};
+    li.append(d,b,mk('Edit',()=>startEdit(r)),mk('Delete',()=>del(r)));return li}));
+  $('all').hidden=list.length<=10;$('all').textContent=showAll?'Show fewer':'Show all '+list.length;
+  const c=meta.changed||0;
+  $('bkN').textContent=!all.length?'Nothing to back up yet.':(meta.backup?'Last backup '+fmt(meta.backup)+'. ':'Not backed up yet. ')+(meta.backup?(c?c+(c===1?' change':' changes')+' since.':'Up to date.'):'');
+  $('bk').querySelector('summary').textContent=all.length&&(!meta.backup||(c&&dn(today())-dn(meta.backup)>=14))?'Back up (due)':'Back up';
+  for(const i of ['share','down','copy'])$(i).disabled=!all.length;
+  $('trend').hidden=rows.length<2;button();draw();
+}
+function draw(){
+  const rows=here(),svg=$('ch'),W=svg.clientWidth,H=230;if(rows.length<2||!W)return;
+  const a=dn(rows[0].date),z=dn(rows.at(-1).date),av=rows.map(r=>mean(win(rows,dn(r.date)))),ks=rows.map(r=>r.kg);
+  let lo=Math.floor((Math.min(...ks)-.2)*2)/2,hi=Math.ceil((Math.max(...ks)+.2)*2)/2;
+  const x=d=>46+(d-a)/(z-a||1)*(W-56),y=k=>14+(hi-k)/(hi-lo)*(H-48);
+  let o='';for(const k of [lo,(lo+hi)/2,hi])o+=`<line x1="46" x2="${W}" y1="${y(k)}" y2="${y(k)}" stroke="var(--line)"/><text x="0" y="${y(k)+4}">${+k.toFixed(2)}</text>`;
+  o+=rows.map(r=>`<circle cx="${x(dn(r.date))}" cy="${y(r.kg)}" r="4" fill="var(--field)" stroke="var(--accent)" stroke-width="1.5"/>`).join('');
+  o+=`<polyline fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${rows.map((r,i)=>x(dn(r.date))+','+y(av[i])).join(' ')}"/>`;
+  o+=`<text x="46" y="${H-6}">${fmt(rows[0].date)}</text><text x="${W}" y="${H-6}" text-anchor="end">${fmt(rows.at(-1).date)}</text>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;
+}
+new ResizeObserver(draw).observe($('ch'));
+
+// ---- entry ----
+function reset(){edit=null;touched=false;$('kg').value='';$('day').value=$('day').max=today();$('cancel').hidden=true;button()}
+function startEdit(r){edit=r;touched=true;$('kg').value=String(r.kg);$('day').value=r.date;$('cancel').hidden=false;say('Editing '+fmt(r.date)+' in '+N[r.loc]);button();scrollTo({top:0});$('kg').focus({preventScroll:true})}
+function pick(l){if(edit){reset();say('')}loc=l;showAll=false;setMeta({loc:l});render()}
+for(const k in N)$('t-'+k).onclick=()=>pick(k);
+const step=n=>{const v=val()??here().at(-1)?.kg;if(v==null){$('kg').focus();return}$('kg').value=(Math.round((v+(val()==null?0:n))*10)/10).toFixed(1)};
+$('less').onclick=()=>step(-.1);$('more').onclick=()=>step(.1);
+$('day').onchange=()=>{touched=true;button()};
+$('cancel').onclick=()=>{reset();say('')};
+const fail=()=>{say('That didn’t save. Your phone’s storage may be full or blocked.');scrollTo({top:0})};
+$('f').onsubmit=e=>{
+  e.preventDefault();
+  const kg=val();if(kg==null){say('Enter a weight between 30 and 250, like 68.5.');$('kg').focus();return}
+  if(!touched)$('day').value=today();
+  const date=$('day').value;if(!date||date>today()){say('Pick today or an earlier date.');return}
+  const id=date+'-'+loc,ch=[{id,rec:{date,loc,kg}}];
+  if(edit&&edit.id!==id)ch.push({id:edit.id,rec:null});
+  try{apply(ch)}catch{fail();return}
+  $('kg').blur();reset();say('Saved '+kg.toFixed(1)+' kg, '+N[loc]+', '+fmt(date)+'.');render();
+};
+function offerUndo(t,inv){back=inv;$('undoN').textContent=t;$('undo').hidden=false;clearTimeout(undoT);undoT=setTimeout(()=>$('undo').hidden=true,8000)}
+function del(r){try{const inv=apply([{id:r.id,rec:null}]);if(edit?.id===r.id){reset();say('')}render();offerUndo('Reading deleted',inv)}catch{fail()}}
+$('undoB').onclick=()=>{$('undo').hidden=true;try{apply(back);render()}catch{fail()}};
+$('all').onclick=()=>{showAll=!showAll;render()};
+
+// ---- backup ----
+const csv=()=>'date,location,kg\n'+all.map(r=>[r.date,N[r.loc],r.kg].join()).join('\n')+'\n';
+const file=()=>new File([csv()],'weight-backup-'+today()+'.csv',{type:'text/csv'});
+const backedUp=()=>{setMeta({backup:today(),changed:0});render()};
+const flash=(b,t)=>{const o=b.dataset.t??=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,2000)};
+try{$('share').hidden=!navigator.canShare?.({files:[new File(['x'],'x.csv',{type:'text/csv'})]})}catch{}
+$('share').onclick=async()=>{try{await navigator.share({files:[file()]});backedUp()}catch(e){if(e.name!=='AbortError')flash($('share'),'Use Download')}};
+$('down').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(file());a.href=u;a.download='weight-backup-'+today()+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);backedUp()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(csv());flash($('copy'),'Copied')}catch{flash($('copy'),'Couldn’t copy')}};
+
+// ---- import ----
+function parse(text){
+  const recs=new Map(),bad=[];let col={date:0,location:1,kg:2};
+  const lines=text.replace(/^\uFEFF/,'').split(/\r\n|\r|\n/).filter(l=>l.trim()&&!/^[,;\t\s]+$/.test(l));
+  lines.forEach((l,i)=>{
+    const c=l.split(/[,;\t]/).map(x=>x.trim().replace(/^"(.*)"$/,'$1').trim());
+    const low=c.map(x=>x.toLowerCase());
+    if(i===0&&low.includes('date')){for(const k in col){const j=low.indexOf(k);if(j>=0)col[k]=j}return}
+    const date=c[col.date],lo=low[col.location],w=c[col.kg],kg=w?Number(w):NaN;
+    if(realDate(date||'')&&date<=today()&&Object.hasOwn(N,lo||'')&&okKg(kg)){const r={date,loc:lo,kg};recs.set(idOf(r),r)}
+    else bad.push(l.trim().slice(0,60));
+  });
+  return {recs,bad};
+}
+function preview(text){
+  const {recs,bad}=parse(text),have=new Map(all.map(r=>[r.id,r])),add=[],diff=[];let same=0;
+  for(const [id,rec] of recs){const h=have.get(id);if(!h)add.push({id,rec});else if(h.kg===rec.kg)same++;else diff.push({id,rec})}
+  pending={add,diff};
+  const t=[];
+  if(!recs.size)t.push('No readings found.');
+  else{t.push(count(recs.size)+' found, '+add.length+' new.');if(same)t.push(same+' already here.')}
+  if(bad.length)t.push(bad.length+(bad.length===1?' line':' lines')+' will be skipped, starting with “'+bad[0]+'”. Dates must look like 2026-12-29.');
+  $('foundN').textContent=t.join(' ');
+  $('diffL').hidden=!diff.length;$('diff').checked=false;
+  $('diffT').textContent='Replace '+diff.length+(diff.length===1?' reading':' readings')+' already here with a different weight';
+  syncIm();$('found').hidden=false;$('found').scrollIntoView({block:'nearest'});
+}
+const chosen=()=>[...pending.add,...($('diff').checked?pending.diff:[])];
+const syncIm=()=>{const n=chosen().length;$('doIm').disabled=!n;$('doIm').textContent=n?'Import '+n:'Nothing to import'};
+const closeIm=()=>{pending=null;$('found').hidden=true;$('paste').value='';$('file').value=''};
+$('diff').onchange=syncIm;$('noIm').onclick=closeIm;
+$('check').onclick=()=>preview($('paste').value);
+$('paste').oninput=()=>{pending=null;$('found').hidden=true};
+$('pickF').onclick=()=>$('file').click();
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;try{preview(await f.text())}catch{$('foundN').textContent='That file couldn’t be opened.'}$('file').value=''};
+$('doIm').onclick=()=>{
+  const ch=chosen();if(!ch.length)return;
+  try{const inv=apply(ch);closeIm();$('im').open=false;if(!here().length)loc=ch[0].rec.loc;render();offerUndo(count(ch.length)+' imported',inv)}catch{fail()}
+};
+
+// ---- install and offline ----
+const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+$('install').hidden=installed;
+let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('installB').hidden=false});
+$('installB').onclick=async()=>{ask?.prompt();await ask?.userChoice;ask=null;$('installB').hidden=true};
+addEventListener('appinstalled',()=>{$('install').querySelector('p').textContent='Installed. Open it from your home screen.'});
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  $('off').textContent='Getting ready for offline use…';
+  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('off').textContent='Works offline.').catch(()=>$('off').textContent='Offline use isn’t ready. Reopen this page with internet.');
+}
+
+addEventListener('storage',e=>{if(e.key===KEY||e.key===META){try{meta=JSON.parse(localStorage.getItem(META))||{}}catch{}load();render()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;$('day').max=today();if(!touched)$('day').value=today();render()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+try{meta=JSON.parse(localStorage.getItem(META))||{};if(N[meta.loc])loc=meta.loc}catch{}
+try{load()}catch{say('This browser is blocking storage, so readings can’t be saved here.')}
+reset();render();
+}
+</script></body></html>
